@@ -1,17 +1,9 @@
-"""Synthetic AWS cost data for Kestrel Group in FOCUS 1.1 columns, 2025, daily.
+"""Synthetic 2025 AWS cost data in FOCUS 1.1 columns, daily, sized off Kestrel
+transaction volumes.
 
-FOCUS (FinOps Open Cost and Usage Specification) is the vendor-neutral billing format
-AWS, Azure and GCP all export, so every query in this repo runs on a real FOCUS export
-with no changes. Volumes are driven by the transaction revenue in the Kestrel gold layer,
-so cost per transaction means something.
-
-Planted problems, each one an analysis is expected to find:
-  1. dev account: GPU instances left running 14 Aug to 2 Sep              -> anomalies
-  2. prod-eu: data transfer spike 3-5 Nov                                 -> anomalies
-  3. data-platform: S3 lifecycle rule deleted 1 Jun, storage creeps up    -> drift
-  4. a new AI team using Bedrock from Oct without tags                    -> allocation
-  5. dev and staging compute running 24/7                                 -> idle
-  6. Compute Savings Plan bought 1 Apr covering ~2/3 of eligible spend    -> commitments
+Planted: GPU instances left on in dev (14 Aug - 2 Sep), a data transfer spike in
+prod-eu (3-5 Nov), S3 growth in data-platform after 1 Jun, untagged Bedrock spend from
+Oct, non-prod compute running 24/7, and a Compute Savings Plan from 1 Apr.
 """
 
 from __future__ import annotations

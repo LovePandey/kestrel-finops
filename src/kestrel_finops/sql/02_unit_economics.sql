@@ -1,6 +1,4 @@
--- Unit economics: cloud cost per 1,000 transactions and as a share of revenue.
--- Revenue and the hosting P&L line come from the Kestrel gold layer, so this is the
--- bridge between the AWS bill and the group P&L.
+-- Cloud cost per 1,000 transactions and as a share of revenue and of the hosting P&L line.
 with cloud as (
     select month, sum(effective_eur) as cloud_eur from cost_eur group by all
 ),

@@ -1,7 +1,4 @@
-"""Turn the analyses into docs/report.md and docs/cloud_cost.png. Every number is computed.
-
-    kestrel-finops run
-"""
+"""kestrel-finops run: write docs/report.md and docs/cloud_cost.png."""
 
 from __future__ import annotations
 
@@ -100,7 +97,7 @@ unless marked USD. Effective cost (commitments amortised) for analysis; billed c
 ## Headline
 
 - Cloud cost {unit.cloud_eur.sum() / 1e6:.2f}m EUR for the year: {unit.cloud_eur.sum() / unit.transactions.sum() * 1000:.1f} EUR per 1,000 transactions, {100 * unit.cloud_eur.sum() / (unit.cloud_eur / unit.cloud_pct_of_revenue * 100).sum():.2f}% of revenue, about a quarter of the hosting P&L line.
-- Unit cost fell from {q1.eur_per_1k_transactions.mean():.1f} EUR per 1k transactions in Q1 to {unit.eur_per_1k_transactions.iloc[3:6].mean():.1f} in Q2 when the Savings Plan started, then climbed back to {q4.eur_per_1k_transactions.mean():.1f} in Q4 as volumes eased and three problems below added cost.
+- Cost per 1,000 transactions fell from {q1.eur_per_1k_transactions.mean():.1f} EUR per 1k transactions in Q1 to {unit.eur_per_1k_transactions.iloc[3:6].mean():.1f} in Q2 when the Savings Plan started, and rose to {q4.eur_per_1k_transactions.mean():.1f} in Q4 as volumes eased and the problems below added cost.
 - Untagged spend rose from {untagged.iloc[0]:.1f}% in January to {untagged.iloc[-1]:.1f}% in December.
 
 ## 1. Showback by team
@@ -109,25 +106,25 @@ Shared services and untagged spend allocated in proportion to direct cost.
 
 {_md(by_team.rename(columns={"total_eur": "total_eur_2025"}))}
 
-Monthly detail: `allocation` in the analysis output. Untagged spend is the lever: every untagged euro is a euro no team is accountable for. The climb from October is new Bedrock usage with no tags at all.
+Monthly detail is in the `allocation` output. The rise in untagged spend from October is Bedrock usage with no tags.
 
 ## 2. Anomalies
 
 {_md(r["anomalies"])}
 
-Excess is above the expected same-weekday level, in USD at on-demand rates. The GPU incident ran for 20 days; the detector flags the first 14, after which the weekday baseline begins to absorb it. That's the argument for an alert on day one rather than a report at month end.
+Excess is above the expected same-weekday level, in USD at on-demand rates. The GPU instances ran for 20 days; the first 14 are flagged, after which the weekday baseline starts to include them.
 
 ## 3. Slow drift
 
 {_md(r["drift"]) if len(r["drift"]) else "None."}
 
-Storage growing far faster than the business for three months running. No single day is unusual, so the anomaly detector never fires: the pattern only shows month on month.
+Storage cost grew faster than transaction volume for three months running. No single day stands out, so the daily anomaly query doesn't catch it.
 
 ## 4. Savings Plan
 
 {_md(com[com.coverage_pct.notna()][["month", "coverage_pct", "utilisation_pct", "savings_usd"]])}
 
-Fully used every day, covering about half of eligible compute. Committing to the lowest 5th-percentile daily floor of the last three months, {rec['recommended_daily_usd']:,} USD a day at plan rates against 4,000 today, adds {rec['extra_hourly_usd']:,} USD an hour and saves about {rec['annual_saving_usd']:,} USD a year while staying fully used on 95% of days.
+The plan is fully used every day and covers about half of eligible compute. Committing to the lowest 5th-percentile daily floor of the last three months, {rec['recommended_daily_usd']:,} USD a day at plan rates against 4,000 today, adds {rec['extra_hourly_usd']:,} USD an hour and saves about {rec['annual_saving_usd']:,} USD a year while staying fully used on 95% of days.
 
 ## 5. Idle non-production compute
 
@@ -139,7 +136,7 @@ Books close with cost data up to day {ACCRUAL_CUTOFF_DAY}. Error against the fin
 
 {_md(errs)}
 
-Booking last month's invoice again is off by {errs.set_index('method').loc['last_invoice', 'mean_abs_error_pct']:.1f}% on average. A weekday-aware run rate gets within {errs.set_index('method').loc['weekday_profile', 'mean_abs_error_pct']:.2f}%.
+Rebooking last month's invoice is off by {errs.set_index('method').loc['last_invoice', 'mean_abs_error_pct']:.1f}% on average. A run rate that prices the remaining days by weekday gets within {errs.set_index('method').loc['weekday_profile', 'mean_abs_error_pct']:.2f}%.
 """
     (docs / "report.md").write_text(text)
     return {"results": r, "recommendation": rec, "accrual_errors": errs, "report": docs / "report.md"}

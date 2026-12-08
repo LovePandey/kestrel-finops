@@ -1,8 +1,4 @@
-"""Run the FinOps SQL over a FOCUS dataset in DuckDB and return one DataFrame per analysis.
-
-The SQL files are the product: they run unchanged against a real FOCUS export (point
-`focus` at it), and against the synthetic Kestrel data generated here.
-"""
+"""Run the SQL in sql/ against a FOCUS table in DuckDB."""
 
 from __future__ import annotations
 

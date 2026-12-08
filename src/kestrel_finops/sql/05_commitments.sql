@@ -1,6 +1,4 @@
--- Compute Savings Plan: coverage (how much eligible spend the plan covers), utilisation
--- (how much of the commitment is used), and a recommendation for more.
--- Eligible spend is measured at on-demand rates (ListCost) so covered and uncovered compare.
+-- Savings Plan coverage, utilisation and savings per month, eligible spend at on-demand rates.
 with eligible as (
     select day, month,
         sum(ListCost) filter (where ServiceName in ('Amazon Elastic Compute Cloud', 'Amazon Elastic Kubernetes Service', 'AWS Lambda')

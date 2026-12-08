@@ -8,7 +8,7 @@ unless marked USD. Effective cost (commitments amortised) for analysis; billed c
 ## Headline
 
 - Cloud cost 5.17m EUR for the year: 87.7 EUR per 1,000 transactions, 3.43% of revenue, about a quarter of the hosting P&L line.
-- Unit cost fell from 100.4 EUR per 1k transactions in Q1 to 81.1 in Q2 when the Savings Plan started, then climbed back to 89.5 in Q4 as volumes eased and three problems below added cost.
+- Cost per 1,000 transactions fell from 100.4 EUR per 1k transactions in Q1 to 81.1 in Q2 when the Savings Plan started, and rose to 89.5 in Q4 as volumes eased and the problems below added cost.
 - Untagged spend rose from 6.0% in January to 11.1% in December.
 
 ## 1. Showback by team
@@ -22,7 +22,7 @@ Shared services and untagged spend allocated in proportion to direct cost.
 | data | 1,073,789.00 |
 | platform | 806,348.00 |
 
-Monthly detail: `allocation` in the analysis output. Untagged spend is the lever: every untagged euro is a euro no team is accountable for. The climb from October is new Bedrock usage with no tags at all.
+Monthly detail is in the `allocation` output. The rise in untagged spend from October is Bedrock usage with no tags.
 
 ## 2. Anomalies
 
@@ -31,7 +31,7 @@ Monthly detail: `allocation` in the analysis output. Untagged spend is the lever
 | kestrel-prod-eu | AWS Data Transfer | 2025-11-03 | 2025-11-05 | 3 | 11,602.57 | 116.70 |
 | kestrel-dev | Amazon Elastic Compute Cloud | 2025-08-14 | 2025-08-27 | 14 | 5,786.86 | 15.80 |
 
-Excess is above the expected same-weekday level, in USD at on-demand rates. The GPU incident ran for 20 days; the detector flags the first 14, after which the weekday baseline begins to absorb it. That's the argument for an alert on day one rather than a report at month end.
+Excess is above the expected same-weekday level, in USD at on-demand rates. The GPU instances ran for 20 days; the first 14 are flagged, after which the weekday baseline starts to include them.
 
 ## 3. Slow drift
 
@@ -39,7 +39,7 @@ Excess is above the expected same-weekday level, in USD at on-demand rates. The 
 |---|---|---|---|---|
 | kestrel-data-platform | Amazon Simple Storage Service | 2025-09 | 15.70 | -1.00 |
 
-Storage growing far faster than the business for three months running. No single day is unusual, so the anomaly detector never fires: the pattern only shows month on month.
+Storage cost grew faster than transaction volume for three months running. No single day stands out, so the daily anomaly query doesn't catch it.
 
 ## 4. Savings Plan
 
@@ -55,7 +55,7 @@ Storage growing far faster than the business for three months running. No single
 | 2025-11 | 52.40 | 100.00 | 46,666.67 |
 | 2025-12 | 52.70 | 100.00 | 48,222.22 |
 
-Fully used every day, covering about half of eligible compute. Committing to the lowest 5th-percentile daily floor of the last three months, 5,863 USD a day at plan rates against 4,000 today, adds 77.61 USD an hour and saves about 264,398 USD a year while staying fully used on 95% of days.
+The plan is fully used every day and covers about half of eligible compute. Committing to the lowest 5th-percentile daily floor of the last three months, 5,863 USD a day at plan rates against 4,000 today, adds 77.61 USD an hour and saves about 264,398 USD a year while staying fully used on 95% of days.
 
 ## 5. Idle non-production compute
 
@@ -71,4 +71,4 @@ Books close with cost data up to day 25. Error against the final invoice:
 | run_rate | 0.48 | 0.78 | 2061 |
 | weekday_profile | 0.15 | 0.34 | 651 |
 
-Booking last month's invoice again is off by 4.2% on average. A weekday-aware run rate gets within 0.15%.
+Rebooking last month's invoice is off by 4.2% on average. A run rate that prices the remaining days by weekday gets within 0.15%.

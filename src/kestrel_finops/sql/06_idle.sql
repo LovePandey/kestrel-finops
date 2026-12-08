@@ -1,7 +1,5 @@
--- Non-production compute running when nobody works. Daily data can't see nights, so the
--- estimate assumes dev and staging could run 08:00-20:00 on weekdays: weekend cost all
--- saveable, half of weekday cost saveable. Days inside incidents found by 03_anomalies are
--- excluded, so a one-off doesn't inflate a recurring saving.
+-- Non-prod compute that a 08:00-20:00 weekday schedule would switch off (weekends plus half of
+-- weekdays). Days inside detected incidents are excluded.
 with nonprod as (
     select c.month, c.day, dayofweek(c.day) in (0, 6) as weekend, sum(c.EffectiveCost * fx.eur_per_usd) as eur
     from cost c join fx on c.month = cast(fx.month as date)

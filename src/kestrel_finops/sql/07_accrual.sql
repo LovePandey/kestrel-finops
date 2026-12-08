@@ -1,10 +1,5 @@
--- Month-end cloud accrual for an early close: the books close before the AWS invoice
--- arrives, with cost data only up to day $cutoff. Three ways to estimate the month,
--- scored against the invoice (BilledCost) once it lands:
---   last_invoice    book last month's invoice again (common, and lazy)
---   run_rate        month to date + average of the last 7 days x days remaining
---   weekday_profile month to date + each remaining day priced at the average of the same
---                   weekday over the last 3 weeks
+-- Month-end accrual from data up to day $cutoff, three ways, scored against the invoice (BilledCost):
+-- last month's invoice, last-7-day run rate, and remaining days priced by same-weekday average.
 with daily as (
     select c.day, c.month, sum(c.BilledCost * fx.eur_per_usd) as eur
     from cost c join fx on c.month = cast(fx.month as date) group by all

@@ -1,8 +1,5 @@
--- Daily spend anomalies per account and service, on list (on-demand equivalent) cost so a
--- Savings Plan or price change isn't mistaken for a usage change.
--- Expected = median of the same weekday over the previous four weeks. Scale = median
--- absolute residual over days 8 to 35 back, so a running incident doesn't inflate its own
--- yardstick. Flagged days are grouped into incidents with their excess cost.
+-- Daily spikes per account and service, on list cost so Savings Plan coverage doesn't look like a drop.
+-- Baseline: median of the same weekday over 4 weeks. Scale: MAD of residuals 8-35 days back.
 with daily as (
     select SubAccountName as account, ServiceName as service, day, sum(ListCost) as cost
     from cost where ChargeCategory = 'Usage' group by all

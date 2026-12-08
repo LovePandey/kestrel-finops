@@ -1,6 +1,4 @@
--- Slow leaks anomaly detection misses: spend growing month after month faster than the
--- business. Flags account x service lines whose list cost grew more than 8 points faster
--- than transaction volume for three months running.
+-- Lines whose cost grew more than 8 points faster than transaction volume, three months running.
 with monthly as (
     select SubAccountName as account, ServiceName as service, month, sum(ListCost) as cost
     from cost where ChargeCategory = 'Usage' group by all

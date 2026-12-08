@@ -1,7 +1,4 @@
--- Showback: what each team costs, with shared costs spread fairly.
--- Direct cost = tagged spend outside the shared-services account. The shared pool
--- (shared-services account plus anything untagged) is allocated in proportion to each
--- team's direct cost that month. Untagged spend is the number to drive down.
+-- Showback by team. Shared-services and untagged cost are spread in proportion to direct cost.
 with direct as (
     select month, team, sum(effective_eur) as direct_eur
     from cost_eur
